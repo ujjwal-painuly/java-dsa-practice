@@ -8,9 +8,10 @@ trap 'rm -rf "$BUILD_ROOT"' EXIT
 compiled=0
 while IFS= read -r -d '' source_file; do
   relative_path="${source_file#"$ROOT_DIR/"}"
-  declaration="$(grep -E '^[[:space:]]*public[[:space:]]+(abstract[[:space:]]+|final[[:space:]]+)?(class|interface|enum|record)[[:space:]]+[A-Za-z_$][A-Za-z0-9_$]*' "$source_file" | head -n 1 || true)"
+  # Only inspect column-zero declarations so nested public classes are not mistaken for the file's main type.
+  declaration="$(grep -E '^(public[[:space:]]+(abstract[[:space:]]+|final[[:space:]]+)?|abstract[[:space:]]+|final[[:space:]]+)?(class|interface|enum|record)[[:space:]]+[A-Za-z_$][A-Za-z0-9_$]*' "$source_file" | head -n 1 || true)"
   if [[ -n "$declaration" ]]; then
-    class_name="$(printf '%s\n' "$declaration" | sed -E 's/.*(class|interface|enum|record)[[:space:]]+([A-Za-z_$][A-Za-z0-9_$]*).*/\2/')"
+    class_name="$(printf '%s\n' "$declaration" | sed -E 's/^(public[[:space:]]+)?(abstract[[:space:]]+|final[[:space:]]+)?(class|interface|enum|record)[[:space:]]+([A-Za-z_$][A-Za-z0-9_$]*).*/\4/')"
   else
     class_name="$(basename "$source_file" .java)"
   fi
