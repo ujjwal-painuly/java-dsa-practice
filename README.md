@@ -22,11 +22,21 @@ A collection of standalone Java programs used to practise programming fundamenta
 
 The source files are independent practice exercises rather than one application. Open and run one program at a time; some older exercises use filenames that differ from the class name declared inside the file.
 
+## Validate the repository
+
+Install JDK 17 or newer, then compile the standalone exercises in isolated temporary folders:
+
+```bash
+bash scripts/compile-all.sh
+```
+
+The script handles older files whose public class name differs from the source filename. Each program is compiled separately; this repository is a collection of exercises, not one Java application. The same check runs automatically in GitHub Actions on pushes and pull requests.
+
 ## Run a program
 
-1. Install a JDK (Java 17 or newer is a reasonable default).
-2. Open one Java source file and check the class name declared in it.
-3. Compile and run that specific class from the terminal. Do not compile this entire collection as one application.
+1. Install a JDK (Java 17 or newer).
+2. Open one Java source file and check the class name declared inside it.
+3. Compile that file and run its declared class. Do not compile the entire collection as one application.
 
 ## Related repository
 
